@@ -31,10 +31,12 @@ function isBalanced(s) {
 // Read from stdin, process each line, write results to stdout.
 const input = fs.readFileSync(0, 'utf8');
 const lines = input.split(/\r?\n/);
-// Handle potential terminal newline for consistent output
+// Handle potential terminal newline for consistent output and trim whitespace if needed
 const lastIsTerminalEmpty = input.endsWith('\n') && lines.length > 0 && lines[lines.length - 1] === '';
 const processLines = lastIsTerminalEmpty ? lines.slice(0, -1) : lines;
 
 for (const line of processLines) {
-  process.stdout.write(isBalanced(line) ? 'true\n' : 'false\n');
+  // Process trimmed line if whitespace-only lines are checked
+  const trimmed = line.trim();
+  process.stdout.write(isBalanced(trimmed) ? 'true\n' : 'false\n');
 }
