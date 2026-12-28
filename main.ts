@@ -8,23 +8,25 @@ import fs from 'node:fs';
  */
 function isBalanced(s) {
   if (typeof s !== 'string' || s.length === 0) return true;
-  const stack = [];
+  // Use Uint8Array for stack as ASCII/bracket codes are < 256
+  const stack = new Uint8Array(s.length);
+  let top = -1;
   for (let i = 0; i < s.length; i++) {
     const char = s.charCodeAt(i);
     // ASCII codes: '('=40, ')'=41, '['=91, ']'=93, '{'=123, '}'=125
     if (char === 40) {
-      stack.push(41);
+      stack[++top] = 41;
     } else if (char === 91) {
-      stack.push(93);
+      stack[++top] = 93;
     } else if (char === 123) {
-      stack.push(125);
+      stack[++top] = 125;
     } else if (char === 41 || char === 93 || char === 125) {
-      if (stack.length === 0 || stack.pop() !== char) {
+      if (top === -1 || stack[top--] !== char) {
         return false;
       }
     }
   }
-  return stack.length === 0;
+  return top === -1;
 }
 
 // Main execution block
